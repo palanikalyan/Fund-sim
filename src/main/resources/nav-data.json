@@ -1,0 +1,234 @@
+{
+  "funds": [
+    {
+      "fundCode": "ICICI001",
+      "fundName": "ICICI Prudential Bluechip Fund",
+      "category": "Equity",
+      "aum": "50000 Cr",
+      "expenseRatio": "1.05%",
+      "historicalNav": [
+        {"date": "2025-11-01", "nav": 65.32},
+        {"date": "2025-11-15", "nav": 66.78},
+        {"date": "2025-11-29", "nav": 68.12},
+        {"date": "2025-12-03", "nav": 68.45}
+      ],
+      "currentNav": 68.45
+    },
+    {
+      "fundCode": "HDFC001",
+      "fundName": "HDFC Top 100 Fund",
+      "category": "Equity",
+      "aum": "40000 Cr",
+      "expenseRatio": "0.98%",
+      "historicalNav": [
+        {"date": "2025-11-01", "nav": 805.23},
+        {"date": "2025-11-15", "nav": 812.45},
+        {"date": "2025-11-29", "nav": 820.89},
+        {"date": "2025-12-03", "nav": 823.67}
+      ],
+      "currentNav": 823.67
+    },
+    {
+      "fundCode": "SBI001",
+      "fundName": "SBI Bluechip Fund",
+      "category": "Equity",
+      "aum": "35000 Cr",
+      "expenseRatio": "0.76%",
+      "historicalNav": [
+        {"date": "2025-11-01", "nav": 68.90},
+        {"date": "2025-11-15", "nav": 70.12},
+        {"date": "2025-11-29", "nav": 70.98},
+        {"date": "2025-12-03", "nav": 71.32}
+      ],
+      "currentNav": 71.32
+    },
+    {
+      "fundCode": "AXIS001",
+      "fundName": "Axis Midcap Fund",
+      "category": "Equity",
+      "aum": "28000 Cr",
+      "expenseRatio": "0.95%",
+      "historicalNav": [
+        {"date": "2025-11-01", "nav": 89.45},
+        {"date": "2025-11-15", "nav": 91.23},
+        {"date": "2025-11-29", "nav": 93.56},
+        {"date": "2025-12-03", "nav": 94.18}
+      ],
+      "currentNav": 94.18
+    },
+    {
+      "fundCode": "KOTAK001",
+      "fundName": "Kotak Emerging Equity Fund",
+      "category": "Equity",
+      "aum": "22000 Cr",
+      "expenseRatio": "1.12%",
+      "historicalNav": [
+        {"date": "2025-11-01", "nav": 64.78},
+        {"date": "2025-11-15", "nav": 66.12},
+        {"date": "2025-11-29", "nav": 67.34},
+        {"date": "2025-12-03", "nav": 67.89}
+      ],
+      "currentNav": 67.89
+    },
+    {
+      "fundCode": "NIPPON001",
+      "fundName": "Nippon India Small Cap Fund",
+      "category": "Equity",
+      "aum": "18000 Cr",
+      "expenseRatio": "1.23%",
+      "historicalNav": [
+        {"date": "2025-11-01", "nav": 121.45},
+        {"date": "2025-11-15", "nav": 124.89},
+        {"date": "2025-11-29", "nav": 127.12},
+        {"date": "2025-12-03", "nav": 128.54}
+      ],
+      "currentNav": 128.54
+    },
+    {
+      "fundCode": "DSP001",
+      "fundName": "DSP Small Cap Fund",
+      "category": "Equity",
+      "aum": "15000 Cr",
+      "expenseRatio": "1.35%",
+      "historicalNav": [
+        {"date": "2025-11-01", "nav": 148.90},
+        {"date": "2025-11-15", "nav": 152.34},
+        {"date": "2025-11-29", "nav": 154.78},
+        {"date": "2025-12-03", "nav": 156.23}
+      ],
+      "currentNav": 156.23
+    },
+    {
+      "fundCode": "ICICI002",
+      "fundName": "ICICI Prudential Gilt Fund",
+      "category": "Debt",
+      "aum": "12000 Cr",
+      "expenseRatio": "0.65%",
+      "historicalNav": [
+        {"date": "2025-11-01", "nav": 42.45},
+        {"date": "2025-11-15", "nav": 42.62},
+        {"date": "2025-11-29", "nav": 42.78},
+        {"date": "2025-12-03", "nav": 42.87}
+      ],
+      "currentNav": 42.87
+    },
+    {
+      "fundCode": "HDFC002",
+      "fundName": "HDFC Corporate Bond Fund",
+      "category": "Debt",
+      "aum": "10000 Cr",
+      "expenseRatio": "0.58%",
+      "historicalNav": [
+        {"date": "2025-11-01", "nav": 24.32},
+        {"date": "2025-11-15", "nav": 24.43},
+        {"date": "2025-11-29", "nav": 24.51},
+        {"date": "2025-12-03", "nav": 24.56}
+      ],
+      "currentNav": 24.56
+    },
+    {
+      "fundCode": "SBI002",
+      "fundName": "SBI Magnum Gilt Fund",
+      "category": "Debt",
+      "aum": "8500 Cr",
+      "expenseRatio": "0.72%",
+      "historicalNav": [
+        {"date": "2025-11-01", "nav": 50.98},
+        {"date": "2025-11-15", "nav": 51.12},
+        {"date": "2025-11-29", "nav": 51.26},
+        {"date": "2025-12-03", "nav": 51.34}
+      ],
+      "currentNav": 51.34
+    },
+    {
+      "fundCode": "HYBRID001",
+      "fundName": "HDFC Balanced Advantage Fund",
+      "category": "Hybrid",
+      "aum": "32000 Cr",
+      "expenseRatio": "0.88%",
+      "historicalNav": [
+        {"date": "2025-11-01", "nav": 278.90},
+        {"date": "2025-11-15", "nav": 282.34},
+        {"date": "2025-11-29", "nav": 285.67},
+        {"date": "2025-12-03", "nav": 287.45}
+      ],
+      "currentNav": 287.45
+    },
+    {
+      "fundCode": "HYBRID002",
+      "fundName": "ICICI Prudential Equity & Debt Fund",
+      "category": "Hybrid",
+      "aum": "25000 Cr",
+      "expenseRatio": "0.92%",
+      "historicalNav": [
+        {"date": "2025-11-01", "nav": 193.45},
+        {"date": "2025-11-15", "nav": 195.89},
+        {"date": "2025-11-29", "nav": 197.56},
+        {"date": "2025-12-03", "nav": 198.76}
+      ],
+      "currentNav": 198.76
+    },
+    {
+      "fundCode": "INDEX001",
+      "fundName": "UTI Nifty Index Fund",
+      "category": "Equity",
+      "aum": "20000 Cr",
+      "expenseRatio": "0.22%",
+      "historicalNav": [
+        {"date": "2025-11-01", "nav": 152.34},
+        {"date": "2025-11-15", "nav": 154.67},
+        {"date": "2025-11-29", "nav": 156.12},
+        {"date": "2025-12-03", "nav": 156.89}
+      ],
+      "currentNav": 156.89
+    },
+    {
+      "fundCode": "INDEX002",
+      "fundName": "HDFC Index Fund Sensex Plan",
+      "category": "Equity",
+      "aum": "18000 Cr",
+      "expenseRatio": "0.25%",
+      "historicalNav": [
+        {"date": "2025-11-01", "nav": 665.78},
+        {"date": "2025-11-15", "nav": 671.23},
+        {"date": "2025-11-29", "nav": 675.89},
+        {"date": "2025-12-03", "nav": 678.34}
+      ],
+      "currentNav": 678.34
+    },
+    {
+      "fundCode": "ELSS001",
+      "fundName": "Axis Long Term Equity Fund",
+      "category": "Equity",
+      "aum": "30000 Cr",
+      "expenseRatio": "0.82%",
+      "historicalNav": [
+        {"date": "2025-11-01", "nav": 85.67},
+        {"date": "2025-11-15", "nav": 87.23},
+        {"date": "2025-11-29", "nav": 88.45},
+        {"date": "2025-12-03", "nav": 88.92}
+      ],
+      "currentNav": 88.92
+    },
+    {
+      "fundCode": "ELSS002",
+      "fundName": "Mirae Asset Tax Saver Fund",
+      "category": "Equity",
+      "aum": "26000 Cr",
+      "expenseRatio": "0.75%",
+      "historicalNav": [
+        {"date": "2025-11-01", "nav": 43.89},
+        {"date": "2025-11-15", "nav": 44.78},
+        {"date": "2025-11-29", "nav": 45.34},
+        {"date": "2025-12-03", "nav": 45.67}
+      ],
+      "currentNav": 45.67
+    }
+  ],
+  "marketConditions": {
+    "nifty50": 21650.50,
+    "sensex": 71450.75,
+    "trend": "bullish",
+    "volatilityIndex": 14.5
+  }
+}

@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mutual Fund NAV Monitor</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .status {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .status-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ef4444;
+            transition: background 0.3s;
+        }
+        
+        .status-indicator.connected {
+            background: #10b981;
+        }
+        
+        .funds-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 20px;
+        }
+        
+        .fund-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .fund-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 12px rgba(0,0,0,0.15);
+        }
+        
+        .fund-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 15px;
+        }
+        
+        .fund-code {
+            font-size: 14px;
+            color: #6b7280;
+            font-weight: 600;
+        }
+        
+        .fund-category {
+            background: #e0e7ff;
+            color: #4338ca;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .fund-name {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 15px;
+        }
+        
+        .nav-display {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .nav-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: #111827;
+        }
+        
+        .nav-currency {
+            font-size: 18px;
+            color: #6b7280;
+        }
+        
+        .change-info {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+        
+        .change-amount, .change-percent {
+            font-size: 14px;
+            font-weight: 600;
+            padding: 4px 8px;
+            border-radius: 4px;
+        }
+        
+        .positive {
+            background: #d1fae5;
+            color: #065f46;
+        }
+        
+        .negative {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        
+        .neutral {
+            background: #f3f4f6;
+            color: #6b7280;
+        }
+        
+        .timestamp {
+            font-size: 12px;
+            color: #9ca3af;
+            margin-top: 10px;
+        }
+        
+        .no-data {
+            text-align: center;
+            padding: 40px;
+            color: white;
+            font-size: 18px;
+        }
+        
+        button {
+            background: #4f46e5;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-left: 10px;
+            transition: background 0.3s;
+        }
+        
+        button:hover {
+            background: #4338ca;
+        }
+        
+        button:disabled {
+            background: #9ca3af;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 Mutual Fund NAV Monitor</h1>
+            <div class="status">
+                <div class="status-indicator" id="statusIndicator"></div>
+                <span id="statusText">Disconnected</span>
+                <button id="connectBtn" onclick="toggleConnection()">Connect</button>
+            </div>
+        </div>
+        
+        <div class="funds-grid" id="fundsGrid">
+            <div class="no-data">Connect to start receiving live NAV updates...</div>
+        </div>
+    </div>
+
+    <script>
+        let ws = null;
+        let funds = new Map();
+        
+        function toggleConnection() {
+            if (ws && ws.readyState === WebSocket.OPEN) {
+                disconnect();
+            } else {
+                connect();
+            }
+        }
+        
+        function connect() {
+            const statusIndicator = document.getElementById('statusIndicator');
+            const statusText = document.getElementById('statusText');
+            const connectBtn = document.getElementById('connectBtn');
+            
+            statusText.textContent = 'Connecting...';
+            connectBtn.disabled = true;
+            
+            ws = new WebSocket('ws://localhost:8080/ws/funds');
+            
+            ws.onopen = function() {
+                console.log('WebSocket connected');
+                statusIndicator.classList.add('connected');
+                statusText.textContent = 'Connected';
+                connectBtn.textContent = 'Disconnect';
+                connectBtn.disabled = false;
+            };
+            
+            ws.onmessage = function(event) {
+                try {
+                    const data = JSON.parse(event.data);
+                    updateFund(data);
+                } catch (e) {
+                    console.log('Non-JSON message:', event.data);
+                }
+            };
+            
+            ws.onerror = function(error) {
+                console.error('WebSocket error:', error);
+                statusText.textContent = 'Error';
+                connectBtn.disabled = false;
+            };
+            
+            ws.onclose = function() {
+                console.log('WebSocket disconnected');
+                statusIndicator.classList.remove('connected');
+                statusText.textContent = 'Disconnected';
+                connectBtn.textContent = 'Connect';
+                connectBtn.disabled = false;
+            };
+        }
+        
+        function disconnect() {
+            if (ws) {
+                ws.close();
+                ws = null;
+            }
+        }
+        
+        function updateFund(data) {
+            funds.set(data.fundCode, data);
+            renderFunds();
+        }
+        
+        function renderFunds() {
+            const grid = document.getElementById('fundsGrid');
+            
+            if (funds.size === 0) {
+                grid.innerHTML = '<div class="no-data">Waiting for NAV updates...</div>';
+                return;
+            }
+            
+            grid.innerHTML = '';
+            
+            funds.forEach((fund) => {
+                const card = createFundCard(fund);
+                grid.appendChild(card);
+            });
+        }
+        
+        function createFundCard(fund) {
+            const card = document.createElement('div');
+            card.className = 'fund-card';
+            
+            const changeClass = fund.changePercent > 0 ? 'positive' : 
+                               fund.changePercent < 0 ? 'negative' : 'neutral';
+            
+            const changeSymbol = fund.changePercent > 0 ? '+' : '';
+            
+            card.innerHTML = `
+                <div class="fund-header">
+                    <div class="fund-code">${fund.fundCode}</div>
+                    <div class="fund-category">${fund.category}</div>
+                </div>
+                <div class="fund-name">${fund.fundName}</div>
+                <div class="nav-display">
+                    <div class="nav-value">₹${fund.nav.toFixed(2)}</div>
+                    <div class="nav-currency">NAV</div>
+                </div>
+                <div class="change-info">
+                    <div class="change-amount ${changeClass}">
+                        ${changeSymbol}₹${fund.changeAmount.toFixed(2)}
+                    </div>
+                    <div class="change-percent ${changeClass}">
+                        ${changeSymbol}${fund.changePercent.toFixed(2)}%
+                    </div>
+                </div>
+                <div class="timestamp">
+                    Last updated: ${new Date(fund.timestamp).toLocaleString()}
+                </div>
+            `;
+            
+            return card;
+        }
+        
+        // Auto-connect on page load
+        window.onload = function() {
+            setTimeout(connect, 500);
+        };
+        
+        // Clean up on page unload
+        window.onbeforeunload = function() {
+            disconnect();
+        };
+    </script>
+</body>
+</html>
