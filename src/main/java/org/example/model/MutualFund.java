@@ -3,19 +3,29 @@ package org.example.model;
 import java.time.LocalDateTime;
 
 public class MutualFund {
-    private String fundCode;
+    private String schemeCode;
+    private String isinGrowth;
+    private String isinDividend;
     private String fundName;
+    private String fundHouse;
+    private String category;
     private double nav;
     private double previousNav;
     private LocalDateTime lastUpdated;
-    private String category;
+    private String navDate;
     
-    public MutualFund(String fundCode, String fundName, double initialNav, String category) {
-        this.fundCode = fundCode;
+    public MutualFund(String schemeCode, String isinGrowth, String isinDividend, 
+                     String fundName, String fundHouse, String category, 
+                     double initialNav, String navDate) {
+        this.schemeCode = schemeCode;
+        this.isinGrowth = isinGrowth;
+        this.isinDividend = isinDividend;
         this.fundName = fundName;
+        this.fundHouse = fundHouse;
+        this.category = category;
         this.nav = initialNav;
         this.previousNav = initialNav;
-        this.category = category;
+        this.navDate = navDate;
         this.lastUpdated = LocalDateTime.now();
     }
     
@@ -35,18 +45,29 @@ public class MutualFund {
     }
     
     // Getters
-    public String getFundCode() { return fundCode; }
+    public String getSchemeCode() { return schemeCode; }
+    public String getIsinGrowth() { return isinGrowth; }
+    public String getIsinDividend() { return isinDividend; }
     public String getFundName() { return fundName; }
+    public String getFundHouse() { return fundHouse; }
+    public String getCategory() { return category; }
     public double getNav() { return nav; }
     public double getPreviousNav() { return previousNav; }
     public LocalDateTime getLastUpdated() { return lastUpdated; }
-    public String getCategory() { return category; }
+    public String getNavDate() { return navDate; }
+    
+    // For backwards compatibility
+    public String getFundCode() { return schemeCode; }
     
     // Setters
-    public void setFundCode(String fundCode) { this.fundCode = fundCode; }
+    public void setSchemeCode(String schemeCode) { this.schemeCode = schemeCode; }
+    public void setIsinGrowth(String isinGrowth) { this.isinGrowth = isinGrowth; }
+    public void setIsinDividend(String isinDividend) { this.isinDividend = isinDividend; }
     public void setFundName(String fundName) { this.fundName = fundName; }
+    public void setFundHouse(String fundHouse) { this.fundHouse = fundHouse; }
+    public void setCategory(String category) { this.category = category; }
     public void setNav(double nav) { this.nav = nav; }
     public void setPreviousNav(double previousNav) { this.previousNav = previousNav; }
     public void setLastUpdated(LocalDateTime lastUpdated) { this.lastUpdated = lastUpdated; }
-    public void setCategory(String category) { this.category = category; }
+    public void setNavDate(String navDate) { this.navDate = navDate; }
 }
